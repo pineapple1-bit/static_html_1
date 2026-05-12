@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>李若妍 - 视力筛查单</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"Microsoft YaHei","PingFang SC",sans-serif;background:#f0f5fb;color:#2c3e50;min-height:100vh}
+.标题栏{background:linear-gradient(135deg,#1a73e8,#0d47a1);color:#fff;padding:20px 30px;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,.15)}
+.标题栏 h1{font-size:26px;letter-spacing:4px}
+.标题栏 .副标题{font-size:14px;opacity:.85;margin-top:4px}
+.主容器{max-width:900px;margin:0 auto;padding:20px}
+.筛查单{background:#fff;border:2px solid #1a73e8;border-radius:12px;padding:0;margin-bottom:20px;box-shadow:0 2px 12px rgba(26,115,232,.1)}
+.筛查单标题{background:linear-gradient(135deg,#1a73e8,#0d47a1);color:#fff;padding:12px 20px;border-radius:10px 10px 0 0;font-size:18px;font-weight:600;text-align:center}
+.筛查单表格{width:100%;border-collapse:collapse}
+.筛查单表格 td{padding:8px 10px;border-bottom:1px solid #eef4fa;font-size:14px}
+.筛查单表格 tr:last-child td{border-bottom:none}
+.筛查单表格 .标签{background:#f8fbff;color:#666;font-weight:500;text-align:center;white-space:nowrap;border-right:1px solid #eef4fa;font-size:13px;width:50px}
+.筛查单表格 .值{font-weight:600;color:#1a1a2e;padding:8px 12px}
+.筛查单表格 .值代码{font-family:"Courier New",monospace;font-weight:700;color:#0d47a1;letter-spacing:.5px}
+.筛查单副信息{display:flex;gap:16px 28px;padding:8px 14px;background:#fafcff;border-top:1px dashed #d0e1f9;flex-wrap:wrap;font-size:13px}
+.筛查单副信息 .副项{display:flex;align-items:center;gap:5px}
+.筛查单副信息 .副标签{color:#999}
+.筛查单副信息 .副值{font-weight:600;color:#0d47a1;font-family:"Courier New",monospace}
+.表单卡组{display:flex;flex-direction:column;gap:14px;margin-bottom:20px}
+.表单卡片{border:2px solid #c8e6c9;border-radius:12px;background:#f1f8e9;overflow:hidden}
+.表单卡片标题{padding:10px 16px;font-size:15px;font-weight:600;color:#fff;background:linear-gradient(135deg,#43a047,#2e7d32)}
+.表单卡片内容{padding:14px 16px}
+.表单卡网格{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.表单卡网格 .表单组{margin:0}
+.表单组{display:flex;flex-direction:column}
+.表单组 label{font-size:14px;font-weight:500;color:#555;margin-bottom:6px}
+.表单组 select,.表单组 textarea{padding:10px 12px;border:2px solid #dde4ec;border-radius:8px;font-size:14px;outline:none;transition:border-color .2s;background:#fff}
+.表单组 select:focus,.表单组 textarea:focus{border-color:#43a047}
+.选项组{display:flex;flex-wrap:wrap;gap:10px;padding:4px 0}
+.选项组 label{display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer;padding:6px 14px;border:1px solid #c8e6c9;border-radius:8px;transition:all .2s;background:#fff}
+.选项组 label:hover{border-color:#43a047;background:#e8f5e9}
+.选项组 input[type=checkbox],.选项组 input[type=radio]{width:16px;height:16px;accent-color:#43a047}
+.备注框{min-height:70px;padding:10px 14px;border:2px solid #c8e6c9;border-radius:8px;font-size:14px;outline:none;transition:border-color .2s;background:#fff;width:100%;resize:vertical}
+.备注框:focus{border-color:#43a047}
+.提交按钮{padding:12px 40px;background:linear-gradient(135deg,#1a73e8,#0d47a1);color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:600;cursor:pointer;transition:all .25s;letter-spacing:2px}
+.提交按钮:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(26,115,232,.35)}
+.编码发现{margin-top:20px;background:linear-gradient(135deg,#e8f5e9,#f1f8e9);border-radius:12px;border:2px dashed #66bb6a;overflow:hidden}
+.编码发现开关{padding:14px 20px;cursor:pointer;font-size:17px;font-weight:600;color:#2e7d32;display:flex;align-items:center;gap:10px;user-select:none}
+.编码发现开关:hover{background:rgba(0,0,0,.03)}
+.编码发现开关::after{content:"▼";font-size:12px;margin-left:auto;transition:transform .3s}
+.编码发现开关.展开::after{transform:rotate(180deg)}
+.编码发现内容{max-height:0;overflow:hidden;transition:max-height .4s ease;padding:0 20px}
+.编码发现内容.展开{max-height:1000px;padding:0 20px 20px}
+.编码发现表格{width:100%;border-collapse:collapse;font-size:14px}
+.编码发现表格 th{background:#c8e6c9;padding:10px 12px;text-align:left;font-weight:600;color:#1b5e20}
+.编码发现表格 td{padding:10px 12px;border-bottom:1px solid #e8f5e9}
+.编码发现表格 tr:last-child td{border-bottom:none}
+.编码发现表格 tr:hover td{background:#f1f8e9}
+.编码值单元{font-family:"Courier New",monospace;font-weight:700;color:#1565c0}
+.编码解读单元{color:#555;line-height:1.6}
+.发现徽章{display:inline-block;background:#ffd54f;color:#e65100;border-radius:20px;padding:2px 12px;font-size:12px;font-weight:700;margin-left:8px}
+@media(max-width:600px){.标题栏 h1{font-size:20px}.筛查单表格 td{padding:6px 4px;font-size:12px}.筛查单表格 .标签{font-size:11px}.筛查单副信息{gap:6px 10px;font-size:11px}.表单卡网格{grid-template-columns:1fr}.选项组{gap:6px}.选项组 label{padding:4px 10px;font-size:13px}}
+</style>
+</head>
+<body>
+<div class="标题栏"><h1> 萧山区通惠小学筛查系统</h1><div class="副标题">学生视力筛查单</div></div>
+<div class="主容器">
+
+  <div class="筛查单">
+    <div class="筛查单标题">🏥 萧山区通惠小学-视力筛查单</div>
+    <table class="筛查单表格">
+      <tr>
+        <td class="标签">姓　名</td>
+        <td class="值" colspan="2" style="min-width:70px">李**</td>
+        <td class="标签">班　级</td>
+        <td class="值" style="min-width:70px">406班</td>
+        <td class="标签">学　号</td>
+        <td class="值">3</td>
+      </tr>
+      <tr>
+        <td class="标签">年　级</td>
+        <td class="值" colspan="6">萧山区通惠小学-2022级</td>
+      </tr>
+      <tr>
+        <td class="标签">筛查码</td>
+        <td class="值 值代码" colspan="6">XSTHXX202240603</td>
+      </tr>
+    </table>
+    <div class="筛查单副信息">
+      <div class="副项"><span class="副标签">邮政编码</span><span class="副值">311200</span></div>
+      <div class="副项"><span class="副标签">筛查日期</span><span class="副值">20260417</span></div>
+    </div>
+  </div>
+
+  <div class="表单卡组">
+
+    <div class="表单卡片">
+      <div class="表单卡片标题"> 视力检查</div>
+      <div class="表单卡片内容">
+        <div class="表单卡网格">
+          <div class="表单组"><label>左眼视力（L）</label><select id="左眼视力"><option value="">—请选择—</option><option>5.3</option><option>5.2</option><option>5.1</option><option>5.0</option><option>4.9</option><option>4.8</option><option>4.7</option><option>4.6</option><option>4.5</option><option>4.4</option><option>4.3</option><option>4.2</option><option>4.1</option><option>4.0</option></select></div>
+          <div class="表单组"><label>右眼视力（R）</label><select id="右眼视力"><option value="">—请选择—</option><option>5.3</option><option>5.2</option><option>5.1</option><option>5.0</option><option>4.9</option><option>4.8</option><option>4.7</option><option>4.6</option><option>4.5</option><option>4.4</option><option>4.3</option><option>4.2</option><option>4.1</option><option>4.0</option></select></div>
+          <div class="表单组"><label>左眼矫正视力（CL）</label><select id="左眼矫正"><option value="">—请选择—</option><option>未矫正</option><option>5.3</option><option>5.2</option><option>5.1</option><option>5.0</option><option>4.9</option><option>4.8</option><option>4.7</option><option>4.6</option><option>4.5</option><option>4.4</option><option>4.3</option></select></div>
+          <div class="表单组"><label>右眼矫正视力（CR）</label><select id="右眼矫正"><option value="">—请选择—</option><option>未矫正</option><option>5.3</option><option>5.2</option><option>5.1</option><option>5.0</option><option>4.9</option><option>4.8</option><option>4.7</option><option>4.6</option><option>4.5</option><option>4.4</option><option>4.3</option></select></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="表单卡片">
+      <div class="表单卡片标题"> 体检项目</div>
+      <div class="表单卡片内容">
+        <div class="选项组">
+          <label><input type="checkbox" id="项目SL01" value="SL01" checked> SL01（视力）</label>
+          <label><input type="checkbox" id="项目SL02" value="SL02" checked> SL02（色盲）</label>
+          <label><input type="checkbox" id="项目Y01" value="Y01" checked> Y01（眼位/斜视）</label>
+          <label><input type="checkbox" id="项目S01" value="S01" checked> S01（色觉检查）</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="表单卡片">
+      <div class="表单卡片标题"> 复查评估</div>
+      <div class="表单卡片内容">
+        <div class="表单卡网格">
+          <div class="表单组"><label>视力筛查等级</label>
+            <div class="选项组" style="padding-top:4px">
+              <label><input type="radio" name="视力等级" value="A级"> A级（正常）</label>
+              <label><input type="radio" name="视力等级" value="B级"> B级（轻微下降）</label>
+              <label><input type="radio" name="视力等级" value="C级"> C级（需关注）</label>
+            </div>
+          </div>
+          <div class="表单组"><label>是否需要复查</label>
+            <div class="选项组" style="padding-top:4px">
+              <label><input type="radio" name="复查结果" value="★"> ★ 不需要复查</label>
+              <label><input type="radio" name="复查结果" value="▲"> ▲ 需要复查</label>
+              <label><input type="radio" name="复查结果" value="❓"> ❓ 待确认</label>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:10px"><label>备注</label><textarea class="备注框" id="备注" placeholder="如有特殊情况请在此备注..."></textarea></div>
+      </div>
+    </div>
+
+  </div>
+  <div style="text-align:center;margin:20px 0"><button class="提交按钮" onclick="提交筛查()"> 确认</button></div>
+
+  <div class="编码发现" id="编码发现区">
+    <div class="编码发现开关" onclick="切换编码发现()"> 编码发现 <span class="发现徽章" id="发现计数">0</span></div>
+    <div class="编码发现内容" id="编码发现内容">
+      <table class="编码发现表格">
+        <thead><tr><th style="width:20%">编码名称</th><th style="width:25%">编码值</th><th style="width:55%"> 编码解读</th></tr></thead>
+        <tbody id="编码发现表格体"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+<script>
+var 学生 = {name:"李若妍",code:"XSTHXX 202240603",userId:"202240603",classNum:"3",seq:"253",className:"四年级6班"};
+var 学=学生.code.split(" ")[0],码无空格=学生.code.replace(" ",""),班级名="40"+学生.className.replace("四年级","").replace("班","")+"班";
+var d=new Date,ds=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"),sn=ds.replace(/-/g,"")+"-"+String(学生.seq).padStart(3,"0");
+
+function 渲染编码发现(){
+  var items=[
+    {n:" 学生姓名",v:"李**",e:'姓名打码处理，保留姓氏"李"，名字用*代替'},
+    {n:" 班级",v:班级名,e:"406班 = 四年级6班"},
+    {n:" 校内学籍号",v:学生.userId,e:"校内学籍号"+"共9位：前4位【2022】= 入学年份 | 第5-6位【40】= 年级编码 | 第7位【"+学生.classNum+"】= 班级编号 | 第8-9位【"+String(学生.seq).padStart(2,"0")+"】= 学生序号"},
+    {n:" 视力筛查码",v:码无空格,e:"筛查码共14位：前6位【"+学+"】= 学校代码 | 后8位与学籍号对应"},
+    {n:" 学校编码",v:学,e:'"'+学+'" 是这所学校的字母编码代号'},
+    {n:" 筛查日期",v:ds,e:'采用"年-月-日"格式'},
+    {n:" 筛查单号",v:sn,e:"日期+序号组合，确保唯一编号"},
+    {n:" 视力值编码",v:"5.0 / 4.8 等",e:"视力值用小数表示，国际通用视力记录编码系统"},
+    {n:" 体检项目编码",v:"SL01 SL02 Y01 S01",e:"SL=Sight Level | Y=眼位 | S=色觉"},
+    {n:" 视力筛查等级",v:"A级 / B级 / C级",e:"字母等级编码：A=正常 | B=轻微下降 | C=需关注"},
+    {n:" 复查结果编码",v:"★ / ▲ / ❓",e:"符号编码：★=不需复查 | ▲=需复查 | ❓=待确认"}
+  ];
+  var tb=document.getElementById("编码发现表格体");tb.innerHTML="";
+  items.forEach(function(i){var r=document.createElement("tr");r.innerHTML="<td style=\"font-weight:500\">"+i.n+"</td><td class=\"编码值单元\">"+i.v+"</td><td class=\"编码解读单元\">"+i.e+"</td>";tb.appendChild(r)});
+  document.getElementById("发现计数").textContent=items.length+"种";
+}
+
+function 切换编码发现(){var 开关=document.querySelector(".编码发现开关"),内容=document.getElementById("编码发现内容");开关.classList.toggle("展开");内容.classList.toggle("展开")}
+function 提交筛查(){var l=document.getElementById("左眼视力").value,r=document.getElementById("右眼视力").value;if(!l||!r){alert("请先填写左眼和右眼视力值！");return}var 等级=document.querySelector("input[name=\"视力等级\"]:checked");var 等级值=等级?等级.value:"未选择";var 复查=document.querySelector("input[name=\"复查结果\"]:checked");var 复查值=复查?复查.value:"未选择";var sl01=document.getElementById("项目SL01").checked?"☑":"☐";var sl02=document.getElementById("项目SL02").checked?"☑":"☐";var y01=document.getElementById("项目Y01").checked?"☑":"☐";var s01=document.getElementById("项目S01").checked?"☑":"☐";var msg=" 筛查记录已保存\n\n学生：李**\n左眼视力(L)："+l+"\n右眼视力(R)："+r+"\n筛查等级："+等级值+"\n体检项目：SL01("+sl01+") SL02("+sl02+") Y01("+y01+") S01("+s01+")\n复查结果："+复查值;alert(msg)}
+</script>
+</body>
+</html>
